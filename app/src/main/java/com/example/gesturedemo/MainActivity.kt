@@ -206,20 +206,24 @@ fun ScrollModifiers(modifier: Modifier = Modifier) {
 @Composable
 fun MultiTouchDemo(modifier: Modifier = Modifier) {
     var scale by remember { mutableStateOf(1f) }
+    var angle by remember { mutableStateOf(0f) }
+
     val state = rememberTransformableState {
             scaleChange, offsetChange, rotationChange ->
         scale *= scaleChange
+        angle += rotationChange
     }
     Box(contentAlignment = Alignment.Center, modifier = modifier.fillMaxSize()) {
         Box(
             Modifier
-                .size(100.dp)
-                .background(Color.Blue)
-                .transformable(state = state)
                 .graphicsLayer(
                     scaleX = scale,
                     scaleY = scale,
+                    rotationZ = angle
                 )
+                .transformable(state = state)
+                .background(Color.Blue)
+                .size(100.dp)
         )
     }
 }
